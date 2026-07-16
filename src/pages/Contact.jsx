@@ -1,8 +1,7 @@
-import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Phone, MapPin, Clock, CheckCircle, MessageCircle } from 'lucide-react'
+import { Phone, MapPin, Clock, MessageCircle } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading.jsx'
-import services from '../data/services.js'
+import BookingWizard from '../components/BookingWizard.jsx'
 import {
   CONTACT_NOTE,
   HOURS,
@@ -10,92 +9,6 @@ import {
   PHONE_SMS,
   PHONE_TEL,
 } from '../data/contact.js'
-
-const inputClasses =
-  'w-full rounded-md border border-slate/30 bg-white px-4 py-3 text-sm text-charcoal placeholder:text-slate/60 outline-none transition-colors focus:border-red focus:ring-2 focus:ring-red/15'
-
-function ContactForm() {
-  const [submitted, setSubmitted] = useState(false)
-
-  // FILLER — wire up real form submission (e.g. Formspree/EmailJS/backend endpoint) later
-  function handleSubmit(event) {
-    event.preventDefault()
-    setSubmitted(true)
-  }
-
-  if (submitted) {
-    return (
-      <div className="flex h-full flex-col items-center justify-center rounded-xl bg-white p-10 text-center shadow-md">
-        <CheckCircle size={48} className="text-red" />
-        <h2 className="mt-4 text-2xl">Thanks for reaching out!</h2>
-        <p className="mt-2 text-slate">
-          We&apos;ve received your request and will get back to you within one business day
-          with your free quote.
-        </p>
-      </div>
-    )
-  }
-
-  return (
-    <form onSubmit={handleSubmit} className="rounded-xl bg-white p-6 shadow-md sm:p-8">
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div>
-          <label htmlFor="name" className="mb-1.5 block text-sm font-medium text-charcoal">
-            Name *
-          </label>
-          <input id="name" name="name" type="text" required placeholder="Your name" className={inputClasses} />
-        </div>
-        <div>
-          <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-charcoal">
-            Email *
-          </label>
-          <input id="email" name="email" type="email" required placeholder="you@example.com" className={inputClasses} />
-        </div>
-        <div>
-          <label htmlFor="phone" className="mb-1.5 block text-sm font-medium text-charcoal">
-            Phone
-          </label>
-          <input id="phone" name="phone" type="tel" placeholder="(405) 600-2603" className={inputClasses} />
-        </div>
-        <div>
-          <label htmlFor="service" className="mb-1.5 block text-sm font-medium text-charcoal">
-            Service Interested In *
-          </label>
-          <select id="service" name="service" required defaultValue="" className={inputClasses}>
-            <option value="" disabled>
-              Select a service
-            </option>
-            {services.map((service) => (
-              <option key={service.id} value={service.title}>
-                {service.title}
-              </option>
-            ))}
-            <option value="Other">Other / Not sure</option>
-          </select>
-        </div>
-        <div className="sm:col-span-2">
-          <label htmlFor="details" className="mb-1.5 block text-sm font-medium text-charcoal">
-            Project Details *
-          </label>
-          <textarea
-            id="details"
-            name="details"
-            required
-            rows={5}
-            placeholder="Tell us about your project — rooms, square footage, timeline, anything helpful."
-            className={inputClasses}
-          />
-        </div>
-      </div>
-      <button
-        type="submit"
-        className="mt-6 w-full rounded-md bg-yellow px-6 py-3.5 font-semibold text-charcoal transition-colors hover:bg-yellow-light"
-      >
-        Request My Free Quote
-      </button>
-    </form>
-  )
-}
 
 const CONTACT_ITEMS = [
   {
@@ -167,8 +80,8 @@ function Contact() {
           <SectionHeading
             dark
             eyebrow="Contact"
-            title="Get a Free Quote"
-            subtitle="Call, text, or fill out the form below — we'll get back to you with a free, no-obligation estimate."
+            title="Book Your Free Estimate"
+            subtitle="Tell us a bit about your project and how you'd like to be reached — it only takes a minute, and we'll follow up personally."
           />
         </div>
       </section>
@@ -180,7 +93,7 @@ function Contact() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: 'easeOut' }}
           >
-            <ContactForm />
+            <BookingWizard />
           </motion.div>
           <motion.div
             initial={{ opacity: 0, y: 24 }}
