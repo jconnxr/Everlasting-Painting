@@ -10,9 +10,13 @@ function SectionHeading({ eyebrow, title, subtitle, dark = false }) {
           {eyebrow}
         </p>
       )}
-      <h2 className={`mt-2 text-3xl sm:text-4xl ${dark ? 'text-cream' : ''}`}>{title}</h2>
+      <h2 className={`mt-2 text-2xl sm:text-4xl ${dark ? 'text-cream' : ''}`}>
+        {title}
+      </h2>
       {subtitle && (
-        <p className={`mt-4 ${dark ? 'text-cream/85' : 'text-slate'}`}>{subtitle}</p>
+        <p className={`mt-3 text-sm sm:mt-4 sm:text-base ${dark ? 'text-cream/85' : 'text-slate'}`}>
+          {subtitle}
+        </p>
       )}
     </div>
   )

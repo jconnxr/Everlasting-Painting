@@ -40,7 +40,7 @@ function App() {
     <BrowserRouter>
       <div className="flex min-h-screen flex-col">
         <Navbar />
-        <main className="flex-1 pt-16">
+        <main className="flex-1 pt-14 sm:pt-16">
           <AnimatedRoutes />
         </main>
         <Footer />

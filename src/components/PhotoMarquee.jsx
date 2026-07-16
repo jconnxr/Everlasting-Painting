@@ -15,7 +15,7 @@ function PhotoMarquee({ images, duration = 42 }) {
         {loopImages.map((img, index) => (
           <div
             key={`${img.src}-${index}`}
-            className="h-36 w-52 flex-shrink-0 overflow-hidden rounded-lg sm:h-44 sm:w-64"
+            className="h-28 w-40 flex-shrink-0 overflow-hidden rounded-lg sm:h-44 sm:w-64"
           >
             <img
               src={img.src}

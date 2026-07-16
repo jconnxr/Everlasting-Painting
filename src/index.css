@@ -18,12 +18,21 @@
   /* Prevent horizontal scrollbars from off-screen slide-in animations */
   html {
     overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   body {
     background-color: var(--color-cream);
     color: var(--color-charcoal);
     font-family: var(--font-body);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
   }
 
   /* Keyboard focus: two-tone ring stays visible on cream, red, and yellow backgrounds */

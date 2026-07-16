@@ -33,12 +33,12 @@ function Navbar() {
   const closeMenu = () => setMenuOpen(false)
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 bg-red text-cream shadow-md">
-      <div className="container-site flex h-16 items-center justify-between">
+    <header className="fixed inset-x-0 top-0 z-50 bg-red text-cream shadow-md pt-[env(safe-area-inset-top)]">
+      <div className="container-site flex h-14 items-center justify-between gap-3 sm:h-16">
         <Link
           to="/"
           onClick={closeMenu}
-          className="font-display text-lg font-bold tracking-tight text-cream transition-opacity hover:opacity-85"
+          className="min-w-0 shrink font-display text-[15px] font-bold leading-snug tracking-tight text-cream transition-opacity hover:opacity-85 sm:text-lg"
         >
           Everlasting <span className="text-yellow">Paint &amp; Remodeling</span>
         </Link>

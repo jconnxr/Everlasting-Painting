@@ -63,7 +63,7 @@ const initialForm = {
 }
 
 const inputClasses =
-  'w-full rounded-md border border-slate/30 bg-white px-4 py-3 text-sm text-charcoal placeholder:text-slate/60 outline-none transition-colors focus:border-red focus:ring-2 focus:ring-red/15'
+  'w-full rounded-md border border-slate/30 bg-white px-4 py-3 text-base text-charcoal placeholder:text-slate/60 outline-none transition-colors focus:border-red focus:ring-2 focus:ring-red/15'
 
 function ChipButton({ active, onClick, children, className = '' }) {
   return (
@@ -83,7 +83,7 @@ function ChipButton({ active, onClick, children, className = '' }) {
 
 function StepIndicator({ step }) {
   return (
-    <div className="mb-8">
+    <div className="mb-6 sm:mb-8">
       <div className="flex items-center justify-between">
         {STEPS.map((label, index) => (
           <div key={label} className="flex flex-1 items-center last:flex-none">
@@ -96,7 +96,7 @@ function StepIndicator({ step }) {
                 {index < step ? <CheckCircle size={16} /> : index + 1}
               </div>
               <span
-                className={`hidden text-[11px] font-medium sm:block ${
+                className={`hidden max-w-[4.5rem] text-center text-[11px] font-medium leading-tight sm:block ${
                   index <= step ? 'text-red' : 'text-slate'
                 }`}
               >
@@ -104,7 +104,7 @@ function StepIndicator({ step }) {
               </span>
             </div>
             {index < STEPS.length - 1 && (
-              <div className="mx-2 h-0.5 flex-1 overflow-hidden rounded-full bg-slate/15">
+              <div className="mx-1.5 h-0.5 flex-1 overflow-hidden rounded-full bg-slate/15 sm:mx-2">
                 <motion.div
                   className="h-full bg-red"
                   initial={false}
@@ -116,6 +116,9 @@ function StepIndicator({ step }) {
           </div>
         ))}
       </div>
+      <p className="mt-3 text-center text-xs font-semibold uppercase tracking-wide text-red sm:hidden">
+        Step {step + 1} of {STEPS.length} — {STEPS[step]}
+      </p>
     </div>
   )
 }
@@ -186,7 +189,7 @@ function BookingWizard() {
       form.bestTime !== 'anytime' ? ` in the ${form.bestTime}` : ' at a time that works'
 
     return (
-      <div className="flex h-full flex-col items-center justify-center rounded-xl bg-white p-10 text-center shadow-md">
+      <div className="flex h-full flex-col items-center justify-center rounded-xl bg-white p-6 text-center shadow-md sm:p-10">
         <CheckCircle size={48} className="text-red" />
         <h2 className="mt-4 text-2xl">Thanks, {form.name.split(' ')[0] || 'there'}!</h2>
         <p className="mt-2 text-slate">
@@ -194,8 +197,8 @@ function BookingWizard() {
           details. We&apos;ll {methodVerb} you{timePhrase} within one business day to line up
           your free estimate.
         </p>
-        <div className="mt-6 flex items-center gap-2 rounded-lg bg-cream px-4 py-3 text-xs text-slate">
-          <CalendarClock size={16} className="shrink-0 text-red" />
+        <div className="mt-6 flex items-start gap-2 rounded-lg bg-cream px-4 py-3 text-left text-xs text-slate sm:items-center sm:text-center">
+          <CalendarClock size={16} className="mt-0.5 shrink-0 text-red sm:mt-0" />
           Prefer to pick your own time? Live self-scheduling is coming soon.
         </div>
       </div>
@@ -211,7 +214,7 @@ function BookingWizard() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-xl bg-white p-6 shadow-md sm:p-8"
+      className="rounded-xl bg-white p-4 shadow-md sm:p-6 md:p-8"
     >
       <StepIndicator step={step} />
 
@@ -463,6 +466,7 @@ function BookingWizard() {
                         id="photos"
                         type="file"
                         accept="image/*"
+                        capture="environment"
                         multiple
                         className="hidden"
                         onChange={handlePhotos}
@@ -508,12 +512,12 @@ function BookingWizard() {
         </motion.div>
       </AnimatePresence>
 
-      <div className="mt-8 flex items-center justify-between gap-4">
+      <div className="mt-8 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
         <button
           type="button"
           onClick={goBack}
           disabled={step === 0}
-          className="inline-flex items-center gap-1.5 rounded-md px-4 py-3 text-sm font-semibold text-slate transition-colors hover:text-red disabled:pointer-events-none disabled:opacity-0"
+          className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-md px-4 py-3 text-sm font-semibold text-slate transition-colors hover:text-red disabled:pointer-events-none disabled:hidden sm:disabled:inline-flex sm:disabled:opacity-0"
         >
           <ChevronLeft size={16} />
           Back
@@ -524,7 +528,7 @@ function BookingWizard() {
             type="button"
             onClick={goNext}
             disabled={!canProceed}
-            className="inline-flex items-center gap-1.5 rounded-md bg-yellow px-6 py-3 font-semibold text-charcoal transition-colors hover:bg-yellow-light disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex min-h-12 w-full items-center justify-center gap-1.5 rounded-md bg-yellow px-6 py-3 font-semibold text-charcoal transition-colors hover:bg-yellow-light disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto"
           >
             Next
             <ChevronRight size={16} />
@@ -532,9 +536,10 @@ function BookingWizard() {
         ) : (
           <button
             type="submit"
-            className="rounded-md bg-yellow px-6 py-3 font-semibold text-charcoal transition-colors hover:bg-yellow-light"
+            className="min-h-12 w-full rounded-md bg-yellow px-5 py-3 text-center font-semibold text-charcoal transition-colors hover:bg-yellow-light sm:w-auto sm:px-6"
           >
-            Request My Free Estimate
+            <span className="sm:hidden">Request Free Estimate</span>
+            <span className="hidden sm:inline">Request My Free Estimate</span>
           </button>
         )}
       </div>

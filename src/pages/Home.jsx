@@ -81,7 +81,7 @@ function Home() {
   return (
     <div>
       {/* 1. Hero — real job-site photo background */}
-      <section className="relative flex min-h-[calc(100svh-4rem)] items-center overflow-hidden">
+      <section className="relative flex min-h-[calc(100svh-3.5rem)] items-center overflow-hidden sm:min-h-[calc(100svh-4rem)]">
         <img
           src="/gallery/exterior-modern-1.jpg"
           alt="Recently completed exterior repaint of a modern OKC-metro home"
@@ -89,32 +89,32 @@ function Home() {
         />
         <div className="absolute inset-0 bg-gradient-to-r from-charcoal/90 via-charcoal/70 to-charcoal/30" />
         <div className="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-transparent to-transparent" />
-        <div className="container-site relative py-24">
+        <div className="container-site relative py-16 sm:py-24">
           <motion.div
             className="max-w-2xl"
             initial="hidden"
             animate="visible"
             variants={heroStagger}
           >
-            <motion.h1 variants={fadeUp} className="text-4xl text-cream sm:text-5xl lg:text-6xl">
+            <motion.h1 variants={fadeUp} className="text-3xl leading-tight text-cream sm:text-5xl lg:text-6xl">
               Trusted Painting &amp; Remodeling in{' '}
               <span className="text-yellow">OKC Metro</span>
             </motion.h1>
-            <motion.p variants={fadeUp} className="mt-6 text-lg text-cream/85">
+            <motion.p variants={fadeUp} className="mt-5 text-base text-cream/85 sm:mt-6 sm:text-lg">
               From a fresh coat of paint to a full home renovation, Everlasting Paint &amp;
               Remodeling delivers quality craftsmanship, honest pricing, and a crew that
               treats your home like their own.
             </motion.p>
-            <motion.div variants={fadeUp} className="mt-10 flex flex-wrap gap-4">
+            <motion.div variants={fadeUp} className="mt-8 flex w-full flex-col gap-3 sm:mt-10 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-4">
               <Link
                 to="/contact"
-                className="rounded-md bg-yellow px-6 py-3 font-semibold text-charcoal transition-colors hover:bg-yellow-light"
+                className="inline-flex min-h-12 items-center justify-center rounded-md bg-yellow px-6 py-3 text-center font-semibold text-charcoal transition-colors hover:bg-yellow-light"
               >
                 Get a Free Quote
               </Link>
               <Link
                 to="/gallery"
-                className="rounded-md border-2 border-cream/70 px-6 py-3 font-semibold text-cream transition-colors hover:border-cream hover:bg-cream/10"
+                className="inline-flex min-h-12 items-center justify-center rounded-md border-2 border-cream/70 px-6 py-3 text-center font-semibold text-cream transition-colors hover:border-cream hover:bg-cream/10"
               >
                 See Our Work
               </Link>
@@ -136,7 +136,7 @@ function Home() {
               subtitle="A look at some of our recent transformations around the Oklahoma City metro."
             />
           </Reveal>
-          <Reveal className="mt-12 grid grid-cols-2 auto-rows-[140px] gap-4 sm:grid-cols-4 sm:auto-rows-[160px] lg:auto-rows-[190px]">
+          <Reveal className="mt-12 grid grid-cols-2 auto-rows-[110px] gap-3 sm:auto-rows-[160px] sm:grid-cols-4 sm:gap-4 lg:auto-rows-[190px]">
             {bentoWork.map((item, index) => (
               <Link
                 key={item.id}

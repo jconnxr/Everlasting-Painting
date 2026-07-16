@@ -38,7 +38,7 @@ const CONTACT_ITEMS = [
 function ContactInfo() {
   return (
     <div className="flex h-full flex-col gap-6">
-      <div className="rounded-xl bg-white p-6 shadow-md sm:p-8">
+      <div className="rounded-xl bg-white p-5 shadow-md sm:p-8">
         <h2 className="text-xl">Contact Information</h2>
         <p className="mt-2 text-sm text-slate">{CONTACT_NOTE}</p>
         <ul className="mt-6 space-y-5">
@@ -47,10 +47,13 @@ function ContactInfo() {
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red">
                 <item.icon size={18} className="text-yellow" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <p className="text-sm font-semibold text-charcoal">{item.label}</p>
                 {item.href ? (
-                  <a href={item.href} className="text-sm text-slate transition-colors hover:text-red">
+                  <a
+                    href={item.href}
+                    className="break-words text-sm text-slate transition-colors hover:text-red"
+                  >
                     {item.value}
                   </a>
                 ) : (
@@ -62,7 +65,7 @@ function ContactInfo() {
         </ul>
       </div>
 
-      <div className="flex flex-1 items-center justify-center rounded-xl bg-slate/15 p-10 text-center">
+      <div className="flex min-h-40 flex-1 items-center justify-center rounded-xl bg-slate/15 p-8 text-center sm:p-10">
         <p className="text-sm font-medium text-slate">
           Map placeholder — embed Google Map once address is finalized
         </p>
@@ -75,7 +78,7 @@ function Contact() {
   return (
     <div>
       {/* Page header band */}
-      <section className="bg-red py-16 sm:py-20">
+      <section className="bg-red py-12 sm:py-20">
         <div className="container-site">
           <SectionHeading
             dark
@@ -86,12 +89,13 @@ function Contact() {
         </div>
       </section>
 
-      <section className="py-16 sm:py-20">
+      <section className="py-10 sm:py-20">
         <div className="container-site grid items-start gap-8 lg:grid-cols-2">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: 'easeOut' }}
+            className="min-w-0"
           >
             <BookingWizard />
           </motion.div>
@@ -99,7 +103,7 @@ function Contact() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: 'easeOut', delay: 0.15 }}
-            className="h-full"
+            className="h-full min-w-0"
           >
             <ContactInfo />
           </motion.div>
