@@ -98,7 +98,7 @@ function Home() {
           >
             <motion.h1 variants={fadeUp} className="text-3xl leading-tight text-cream sm:text-5xl lg:text-6xl">
               Trusted Painting &amp; Remodeling in{' '}
-              <span className="text-yellow">OKC Metro</span>
+              <span className="text-yellow">The Edmond Area</span>
             </motion.h1>
             <motion.p variants={fadeUp} className="mt-5 text-base text-cream/85 sm:mt-6 sm:text-lg">
               From a fresh coat of paint to a full home renovation, Everlasting Paint &amp;
@@ -198,6 +198,7 @@ function Home() {
             <SectionHeading
               eyebrow="Why choose us"
               title="Why Everlasting"
+              subtitle="Founded in 2023 — a local crew built on quality craftsmanship, honest pricing, and homes treated like our own."
             />
           </Reveal>
           <Reveal className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">

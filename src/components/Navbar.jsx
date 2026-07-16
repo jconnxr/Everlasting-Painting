@@ -38,9 +38,13 @@ function Navbar() {
         <Link
           to="/"
           onClick={closeMenu}
-          className="min-w-0 shrink font-display text-[15px] font-bold leading-snug tracking-tight text-cream transition-opacity hover:opacity-85 sm:text-lg"
+          className="min-w-0 shrink transition-opacity hover:opacity-90"
         >
-          Everlasting <span className="text-yellow">Paint &amp; Remodeling</span>
+          <img
+            src="/logo.png"
+            alt="Everlasting Paint & Remodeling"
+            className="h-11 w-auto rounded-md bg-white object-contain sm:h-12"
+          />
         </Link>
 
         {/* Desktop nav */}

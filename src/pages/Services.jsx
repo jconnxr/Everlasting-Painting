@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { icons, ImageIcon } from 'lucide-react'
+import { icons } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading.jsx'
 import CTABand from '../components/CTABand.jsx'
 import services from '../data/services.js'
@@ -24,16 +24,17 @@ function ServiceRow({ service, index }) {
         <p className="mt-4 leading-relaxed text-slate">{service.description}</p>
       </div>
 
-      {/* FILLER — replace with a real photo representative of this service */}
       <div
-        className={`flex aspect-[4/3] items-center justify-center rounded-xl bg-red/10 ${
+        className={`overflow-hidden rounded-xl bg-red/10 shadow-md ${
           imageOnLeft ? 'lg:order-1' : ''
         }`}
       >
-        <div className="text-center text-red/50">
-          <ImageIcon size={40} className="mx-auto" />
-          <p className="mt-2 text-sm font-medium">Photo coming soon</p>
-        </div>
+        <img
+          src={service.image}
+          alt={service.imageAlt}
+          className="aspect-[4/3] h-full w-full object-cover"
+          loading="lazy"
+        />
       </div>
     </motion.div>
   )

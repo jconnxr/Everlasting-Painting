@@ -26,8 +26,9 @@ const itemFadeUp = {
 }
 
 function GalleryCard({ item }) {
+  const hasBefore = Boolean(item.beforeImage && item.beforeImage !== item.afterImage)
   const [showBefore, setShowBefore] = useState(false)
-  const image = showBefore ? item.beforeImage : item.afterImage
+  const image = hasBefore && showBefore ? item.beforeImage : item.afterImage
 
   return (
     <motion.div variants={itemFadeUp} className="overflow-hidden rounded-xl bg-white shadow-md">
@@ -36,7 +37,7 @@ function GalleryCard({ item }) {
           <motion.img
             key={image}
             src={image}
-            alt={`${showBefore ? 'Before' : 'After'} — ${item.caption}`}
+            alt={hasBefore ? `${showBefore ? 'Before' : 'After'} — ${item.caption}` : item.caption}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -45,19 +46,23 @@ function GalleryCard({ item }) {
           />
         </AnimatePresence>
 
-        <span className="absolute left-3 top-3 rounded-full bg-charcoal/70 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-cream">
-          {showBefore ? 'Before' : 'After'}
-        </span>
+        {hasBefore && (
+          <>
+            <span className="absolute left-3 top-3 rounded-full bg-charcoal/70 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-cream">
+              {showBefore ? 'Before' : 'After'}
+            </span>
 
-        <button
-          type="button"
-          onClick={() => setShowBefore((value) => !value)}
-          aria-label={showBefore ? 'Show after photo' : 'Show before photo'}
-          className="absolute bottom-3 right-3 flex items-center gap-2 rounded-full bg-yellow px-3 py-2 text-xs font-semibold text-charcoal shadow-md transition-colors hover:bg-yellow-light"
-        >
-          <ArrowLeftRight size={14} />
-          {showBefore ? 'After' : 'Before'}
-        </button>
+            <button
+              type="button"
+              onClick={() => setShowBefore((value) => !value)}
+              aria-label={showBefore ? 'Show after photo' : 'Show before photo'}
+              className="absolute bottom-3 right-3 flex items-center gap-2 rounded-full bg-yellow px-3 py-2 text-xs font-semibold text-charcoal shadow-md transition-colors hover:bg-yellow-light"
+            >
+              <ArrowLeftRight size={14} />
+              {showBefore ? 'After' : 'Before'}
+            </button>
+          </>
+        )}
       </div>
       <p className="p-4 text-sm font-medium text-charcoal">{item.caption}</p>
     </motion.div>

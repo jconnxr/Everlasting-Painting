@@ -15,14 +15,16 @@ function Footer() {
     <footer className="bg-red text-cream">
       <div className="container-site grid gap-10 py-12 md:grid-cols-3">
         <div>
-          <p className="font-display text-lg font-bold">
-            Everlasting <span className="text-yellow">Paint &amp; Remodeling</span>
+          <img
+            src="/logo.png"
+            alt="Everlasting Paint & Remodeling"
+            className="h-24 w-auto rounded-lg bg-white object-contain"
+          />
+          <p className="mt-4 text-sm text-cream/80">
+            Painting &amp; Remodeling — Edmond Area
           </p>
           <p className="mt-2 text-sm text-cream/80">
-            Painting &amp; Remodeling — OKC Metro
-          </p>
-          <p className="mt-4 text-sm text-cream/80">
-            Proudly serving the Oklahoma City metro
+            Founded in 2023. Proudly serving the Edmond area and Oklahoma City metro.
           </p>
         </div>
 
@@ -63,7 +65,8 @@ function Footer() {
       <div className="border-t border-cream/10">
         <div className="container-site py-4">
           <p className="text-xs text-cream/75">
-            &copy; {year} Everlasting Paint &amp; Remodeling LLC. All rights reserved.
+            &copy; {year === 2023 ? '2023' : `2023–${year}`} Everlasting Paint &amp; Remodeling LLC.
+            All rights reserved.
           </p>
         </div>
       </div>
