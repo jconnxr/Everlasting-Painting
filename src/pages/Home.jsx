@@ -4,6 +4,7 @@ import { ShieldCheck, ClipboardList, MapPin, Award, Star } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading.jsx'
 import ServiceCard from '../components/ServiceCard.jsx'
 import CTABand from '../components/CTABand.jsx'
+import PhotoMarquee from '../components/PhotoMarquee.jsx'
 import services from '../data/services.js'
 import galleryItems from '../data/gallery.js'
 import testimonials from '../data/testimonials.js'
@@ -32,6 +33,27 @@ function Reveal({ children, className }) {
   )
 }
 
+// Photo marquee pulls the after-shot from every gallery item — real jobs, not filler.
+const marqueeImages = galleryItems.map((item) => ({ src: item.afterImage, alt: item.caption }))
+
+// Hand-picked spread of 8 jobs across categories for the bento showcase grid.
+const BENTO_IDS = [1, 9, 4, 12, 2, 14, 7, 3]
+const bentoWork = BENTO_IDS.map((id) => galleryItems.find((item) => item.id === id)).filter(
+  Boolean,
+)
+
+// Matches bentoWork by index — first tile is the large 2x2 feature.
+const BENTO_SPANS = [
+  'sm:col-span-2 sm:row-span-2',
+  '',
+  '',
+  '',
+  '',
+  'sm:col-span-2',
+  '',
+  '',
+]
+
 const FEATURES = [
   {
     icon: ShieldCheck,
@@ -56,14 +78,18 @@ const FEATURES = [
 ]
 
 function Home() {
-  const featuredWork = galleryItems.slice(0, 4)
-
   return (
     <div>
-      {/* 1. Hero */}
-      {/* FILLER — replace with real job-site photo as the hero background image */}
-      <section className="relative flex min-h-[calc(100svh-4rem)] items-center bg-gradient-to-br from-red via-red to-[#7d1414]">
-        <div className="container-site py-24">
+      {/* 1. Hero — real job-site photo background */}
+      <section className="relative flex min-h-[calc(100svh-4rem)] items-center overflow-hidden">
+        <img
+          src="/gallery/exterior-modern-1.jpg"
+          alt="Recently completed exterior repaint of a modern OKC-metro home"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-charcoal/90 via-charcoal/70 to-charcoal/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-transparent to-transparent" />
+        <div className="container-site relative py-24">
           <motion.div
             className="max-w-2xl"
             initial="hidden"
@@ -97,7 +123,49 @@ function Home() {
         </div>
       </section>
 
-      {/* 2. Services preview */}
+      {/* 2. Photo marquee — every recent job, scrolling by, right under the hero */}
+      <PhotoMarquee images={marqueeImages} />
+
+      {/* 3. Featured Work — bento showcase grid */}
+      <section className="bg-white py-20 sm:py-24">
+        <div className="container-site">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Recent projects"
+              title="Featured Work"
+              subtitle="A look at some of our recent transformations around the Oklahoma City metro."
+            />
+          </Reveal>
+          <Reveal className="mt-12 grid grid-cols-2 auto-rows-[140px] gap-4 sm:grid-cols-4 sm:auto-rows-[160px] lg:auto-rows-[190px]">
+            {bentoWork.map((item, index) => (
+              <Link
+                key={item.id}
+                to="/gallery"
+                className={`group relative block overflow-hidden rounded-xl bg-red/10 ${BENTO_SPANS[index] ?? ''}`}
+              >
+                <img
+                  src={item.afterImage}
+                  alt={item.caption}
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 flex items-end bg-gradient-to-t from-charcoal/85 via-charcoal/10 to-transparent p-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100 sm:p-4">
+                  <p className="text-xs font-medium text-cream sm:text-sm">{item.caption}</p>
+                </div>
+              </Link>
+            ))}
+          </Reveal>
+          <Reveal className="mt-12 text-center">
+            <Link
+              to="/gallery"
+              className="inline-block rounded-md bg-red px-6 py-3 font-semibold text-cream transition-colors hover:bg-red-light"
+            >
+              See Full Gallery
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 4. Services preview */}
       <section className="py-20 sm:py-24">
         <div className="container-site">
           <Reveal>
@@ -123,46 +191,7 @@ function Home() {
         </div>
       </section>
 
-      {/* 3. Featured Work preview */}
-      <section className="bg-white py-20 sm:py-24">
-        <div className="container-site">
-          <Reveal>
-            <SectionHeading
-              eyebrow="Recent projects"
-              title="Featured Work"
-              subtitle="A look at some of our recent transformations around the Oklahoma City metro."
-            />
-          </Reveal>
-          <Reveal className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {featuredWork.map((item) => (
-              <Link
-                key={item.id}
-                to="/gallery"
-                className="group relative block aspect-[4/3] overflow-hidden rounded-xl bg-red/10"
-              >
-                <img
-                  src={item.afterImage}
-                  alt={item.caption}
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 flex items-end bg-gradient-to-t from-charcoal/80 via-charcoal/20 to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                  <p className="text-sm font-medium text-cream">{item.caption}</p>
-                </div>
-              </Link>
-            ))}
-          </Reveal>
-          <Reveal className="mt-12 text-center">
-            <Link
-              to="/gallery"
-              className="inline-block rounded-md bg-red px-6 py-3 font-semibold text-cream transition-colors hover:bg-red-light"
-            >
-              See Full Gallery
-            </Link>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* 4. Why Everlasting */}
+      {/* 5. Why Everlasting */}
       <section className="py-20 sm:py-24">
         <div className="container-site">
           <Reveal>
@@ -185,21 +214,21 @@ function Home() {
         </div>
       </section>
 
-      {/* 5. Testimonials */}
+      {/* 6. Testimonials */}
       <section className="bg-red py-20 sm:py-24">
         <div className="container-site">
           <Reveal>
             <SectionHeading dark eyebrow="Testimonials" title="What Homeowners Are Saying" />
           </Reveal>
-          <Reveal className="mt-12 grid gap-6 lg:grid-cols-3">
+          <Reveal className="mx-auto mt-12 grid max-w-2xl gap-6 lg:max-w-none lg:grid-cols-3">
             {testimonials.map((testimonial) => (
-              <div key={testimonial.name} className="rounded-xl bg-cream p-6 shadow-md">
+              <div key={testimonial.name} className="rounded-xl bg-cream p-6 shadow-md sm:p-8">
                 <div className="flex gap-1">
                   {Array.from({ length: 5 }).map((_, i) => (
                     <Star key={i} size={18} className="fill-yellow text-yellow" />
                   ))}
                 </div>
-                <p className="mt-4 text-sm leading-relaxed text-charcoal">
+                <p className="mt-4 text-base leading-relaxed text-charcoal">
                   “{testimonial.quote}”
                 </p>
                 <p className="mt-4 text-sm font-semibold text-red">
@@ -212,7 +241,7 @@ function Home() {
         </div>
       </section>
 
-      {/* 6. Final CTA band */}
+      {/* 7. Final CTA band */}
       <CTABand />
     </div>
   )

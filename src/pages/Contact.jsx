@@ -1,8 +1,15 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Phone, Mail, MapPin, Clock, CheckCircle } from 'lucide-react'
+import { Phone, MapPin, Clock, CheckCircle, MessageCircle } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading.jsx'
 import services from '../data/services.js'
+import {
+  CONTACT_NOTE,
+  HOURS,
+  PHONE_DISPLAY,
+  PHONE_SMS,
+  PHONE_TEL,
+} from '../data/contact.js'
 
 const inputClasses =
   'w-full rounded-md border border-slate/30 bg-white px-4 py-3 text-sm text-charcoal placeholder:text-slate/60 outline-none transition-colors focus:border-red focus:ring-2 focus:ring-red/15'
@@ -48,7 +55,7 @@ function ContactForm() {
           <label htmlFor="phone" className="mb-1.5 block text-sm font-medium text-charcoal">
             Phone
           </label>
-          <input id="phone" name="phone" type="tel" placeholder="(405) 555-0123" className={inputClasses} />
+          <input id="phone" name="phone" type="tel" placeholder="(405) 600-2603" className={inputClasses} />
         </div>
         <div>
           <label htmlFor="service" className="mb-1.5 block text-sm font-medium text-charcoal">
@@ -93,15 +100,15 @@ function ContactForm() {
 const CONTACT_ITEMS = [
   {
     icon: Phone,
-    label: 'Phone',
-    value: '(405) 555-0123',
-    href: 'tel:+14055550123',
+    label: 'Call',
+    value: PHONE_DISPLAY,
+    href: PHONE_TEL,
   },
   {
-    icon: Mail,
-    label: 'Email',
-    value: 'info@everlastingpaintok.com',
-    href: 'mailto:info@everlastingpaintok.com',
+    icon: MessageCircle,
+    label: 'Text',
+    value: PHONE_DISPLAY,
+    href: PHONE_SMS,
   },
   {
     icon: MapPin,
@@ -111,8 +118,7 @@ const CONTACT_ITEMS = [
   {
     icon: Clock,
     label: 'Hours',
-    // FILLER — confirm real hours with Jorge
-    value: 'Mon–Sat, 8:00 AM – 6:00 PM',
+    value: HOURS,
   },
 ]
 
@@ -121,6 +127,7 @@ function ContactInfo() {
     <div className="flex h-full flex-col gap-6">
       <div className="rounded-xl bg-white p-6 shadow-md sm:p-8">
         <h2 className="text-xl">Contact Information</h2>
+        <p className="mt-2 text-sm text-slate">{CONTACT_NOTE}</p>
         <ul className="mt-6 space-y-5">
           {CONTACT_ITEMS.map((item) => (
             <li key={item.label} className="flex items-start gap-4">
@@ -161,7 +168,7 @@ function Contact() {
             dark
             eyebrow="Contact"
             title="Get a Free Quote"
-            subtitle="Tell us about your project and we'll get back to you with an honest, no-obligation estimate."
+            subtitle="Call, text, or fill out the form below — we'll get back to you with a free, no-obligation estimate."
           />
         </div>
       </section>

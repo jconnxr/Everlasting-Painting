@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { PHONE_DISPLAY, PHONE_SMS, PHONE_TEL, HOURS } from '../data/contact.js'
 
 const NAV_LINKS = [
   { label: 'Home', to: '/' },
@@ -43,21 +44,18 @@ function Footer() {
 
         <div>
           <p className="font-display font-semibold text-yellow">Contact</p>
-          {/* [FILLER — replace with real contact info] */}
           <ul className="mt-3 space-y-2 text-sm text-cream/80">
             <li>
-              <a href="tel:+14055550123" className="transition-colors hover:text-yellow-light">
-                (405) 555-0123
+              <a href={PHONE_TEL} className="transition-colors hover:text-yellow-light">
+                {PHONE_DISPLAY}
               </a>
             </li>
             <li>
-              <a
-                href="mailto:info@everlastingpaintok.com"
-                className="transition-colors hover:text-yellow-light"
-              >
-                info@everlastingpaintok.com
+              <a href={PHONE_SMS} className="transition-colors hover:text-yellow-light">
+                Text us
               </a>
             </li>
+            <li>{HOURS}</li>
           </ul>
         </div>
       </div>

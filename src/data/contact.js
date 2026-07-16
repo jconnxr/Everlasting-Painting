@@ -1,0 +1,5 @@
+export const PHONE_DISPLAY = '(405) 600-2603'
+export const PHONE_TEL = 'tel:+14056002603'
+export const PHONE_SMS = 'sms:+14056002603'
+export const HOURS = 'Mon–Sat, 7:00 AM – 7:00 PM'
+export const CONTACT_NOTE = 'Call or text anytime — or use the form below.'

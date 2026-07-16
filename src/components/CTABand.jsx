@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Phone } from 'lucide-react'
+import { MessageCircle, Phone } from 'lucide-react'
+import { PHONE_DISPLAY, PHONE_SMS, PHONE_TEL } from '../data/contact.js'
 
 function CTABand() {
   return (
@@ -15,13 +16,22 @@ function CTABand() {
         >
           <div>
             <h2 className="text-3xl text-charcoal">Ready to Start Your Project?</h2>
-            <a
-              href="tel:+14055550123"
-              className="mt-2 inline-flex items-center gap-2 font-semibold text-charcoal/80 transition-colors hover:text-charcoal"
-            >
-              <Phone size={18} />
-              (405) 555-0123
-            </a>
+            <div className="mt-2 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
+              <a
+                href={PHONE_TEL}
+                className="inline-flex items-center gap-2 font-semibold text-charcoal/80 transition-colors hover:text-charcoal"
+              >
+                <Phone size={18} />
+                {PHONE_DISPLAY}
+              </a>
+              <a
+                href={PHONE_SMS}
+                className="inline-flex items-center gap-2 font-semibold text-charcoal/80 transition-colors hover:text-charcoal"
+              >
+                <MessageCircle size={18} />
+                Text us
+              </a>
+            </div>
           </div>
           <Link
             to="/contact"

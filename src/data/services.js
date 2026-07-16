@@ -21,25 +21,25 @@ const services = [
     icon: 'PaintBucket',
   },
   {
-    id: 'drywall',
-    title: 'Drywall Repair & Installation',
+    id: 'fence-wood-staining',
+    title: 'Fence & Wood Staining',
     description:
-      'From patching holes and water damage to hanging and finishing drywall in new spaces, we deliver seamless walls ready for paint.',
+      'Privacy fences, gates, decks, and exterior wood sealed and stained for long-lasting protection and a rich, even finish.',
+    icon: 'Fence',
+  },
+  {
+    id: 'wood-repair',
+    title: 'Wood Repair',
+    description:
+      'Rot, damage, and wear on trim, siding, fences, and decks repaired and prepped properly before paint or stain goes on.',
+    icon: 'Wrench',
+  },
+  {
+    id: 'drywall-sheetrock',
+    title: 'Drywall & Sheetrock',
+    description:
+      'From patching holes and water damage to hanging and finishing sheetrock in new spaces, we deliver seamless walls ready for paint.',
     icon: 'Hammer',
-  },
-  {
-    id: 'kitchen-bath',
-    title: 'Kitchen & Bath Remodeling',
-    description:
-      'Update the two rooms that matter most. Tile, countertops, vanities, fixtures, and paint — coordinated and completed by one dependable crew.',
-    icon: 'Bath',
-  },
-  {
-    id: 'full-remodel',
-    title: 'Full Home Remodeling',
-    description:
-      'Complete interior renovations from flooring to finish carpentry. One point of contact from the first walkthrough to the final walkthrough.',
-    icon: 'House',
   },
 ]
 
